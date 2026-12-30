@@ -1,0 +1,271 @@
+/* ==========================================================================
+   VALPAÇOS — CONTAGEM DECRESCENTE 2027
+   Paleta construída à volta da cor do ano 2027 (Aqua Splash, #84CCD0).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Cinzel"; src: url("assets/fontes/cinzel.woff2") format("woff2");
+  font-weight: 400 900; font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat"; src: url("assets/fontes/montserrat.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
+
+:root {
+  --aqua: #84CCD0;          /* cor do ano 2027 */
+  --espuma: #E4F5F5;        /* texto secundário */
+  --neve: #FFFFFF;
+  --lagoa: #0E5F68;         /* horizonte e rodapé */
+  --petroleo: #073840;
+  --noite-funda: #03181C;   /* topo do céu */
+  --luz: #FFD79A;           /* luzes das casas: o único tom quente */
+
+  /* 2026 é pérola, 2027 é Aqua Splash */
+  --perola: linear-gradient(178deg, #FFF 12%, #EAF3F3 38%, #9DB9BC 55%, #FAFFFF 63%, #C3D6D8 88%);
+  --cor2027: linear-gradient(178deg, #EFFFFF 10%, #84CCD0 38%, #2E858C 55%, #C9F3F4 63%, #6DBDC2 88%);
+
+  --titulos: "Cinzel", "Trajan Pro", Georgia, serif;
+  --texto: "Montserrat", "Segoe UI", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--noite-funda); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--neve); font: 500 1rem/1.5 var(--texto); }
+h1, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- Estrutura */
+.noite {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center;
+  /* espaço em baixo para se ver a cidade */
+  padding: 0 clamp(16px, 4vw, 64px) clamp(90px, 16.5vh, 200px);
+  background: linear-gradient(var(--noite-funda), var(--petroleo) 70%, var(--lagoa));
+}
+/* Fotografia da cidade e véu que lhe dá o tom da noite */
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -5; object-fit: cover; object-position: 50% 100%; filter: saturate(.5); }
+.veu {
+  position: absolute; inset: 0; z-index: -4; mix-blend-mode: multiply;
+  background: linear-gradient(#0C4650, #1C7580 42%, #4FB3BB 68%, #226E77);
+}
+/* zona do texto um pouco mais escura, para se ler sempre */
+.veu::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 55% at 50% 42%, rgb(3 24 28 / .5), transparent); }
+#ceu { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+/* Estandarte branco com os logótipos: pende do topo e fecha em forma de escudo,
+   como os próprios logótipos. O fundo claro é regra do manual de marca. */
+.estandarte {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  padding: 14px 30px 20px; background: var(--neve);
+  border-radius: 0 0 50% 50% / 0 0 46% 46%;
+  box-shadow: 0 10px 50px rgb(132 204 208 / .32);
+}
+.estandarte img { display: block; width: auto; height: clamp(58px, 10vh, 92px); }
+
+.cena { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
+.palco {
+  container-type: inline-size;
+  width: 100%; max-width: 1500px; padding: 14px 0; display: grid; justify-items: center; align-items: center;
+}
+.vista {
+  grid-area: 1 / 1; width: 100%; text-align: center;
+  visibility: hidden; opacity: 0; transition: opacity .5s, visibility 0s .5s;
+}
+.modo-contagem .vista-contagem, .modo-final .vista-final, .modo-chegada .vista-chegada {
+  visibility: visible; opacity: 1; transition: opacity .5s;
+}
+.modo-chegada .vista-final { transition-duration: .15s, 0s; transition-delay: 0s, .15s; }
+
+/* ----------------------------------------------------- Números em "metal" */
+.metal {
+  position: relative; display: inline-block; font-family: var(--titulos); font-weight: 800;
+  line-height: 1.1; color: transparent;
+}
+/* duas camadas com a mesma letra: a espessura (escura) e, por cima, o metal */
+.metal::before, .metal::after { content: attr(data-t); position: absolute; inset: 0; }
+.metal::before { color: #2C555A; transform: translate(0, .022em); }
+.metal::after { background: var(--perola); -webkit-background-clip: text; background-clip: text; }
+.metal27::before { color: #0B454C; }
+.metal27::after { background-image: var(--cor2027); }
+
+/* ---------------------------------------------------------- 1. Contagem */
+h1, .feliz {
+  font-family: var(--titulos); font-weight: 600; text-transform: uppercase;
+  letter-spacing: .07em; line-height: 1.25; text-wrap: balance;
+}
+h1 { font-size: 1.5rem; font-size: clamp(1.15rem, min(3.1cqw, 5vh), 2.6rem); }
+
+.contador {
+  --n: 13vw; --n: min(13.6cqw, 28vh);
+  display: flex; justify-content: center; margin: clamp(4px, 2.4vh, 30px) 0;
+}
+.unidade { position: relative; padding: 0 calc(var(--n) * .16); transition: opacity .6s; }
+/* separador: a linha de pontos do logótipo Cidade Encantada, na vertical */
+.unidade + .unidade::before {
+  content: ""; position: absolute; left: -2px; top: 16%; height: 58%; width: 4px;
+  background: radial-gradient(circle, var(--aqua) 1.6px, transparent 2.1px) center / 4px 14px repeat-y;
+  opacity: .8;
+}
+.unidade.zerada { opacity: .45; } /* dias, depois horas, quando chegam a zero */
+.algarismos { display: flex; justify-content: center; font-size: var(--n); line-height: 1.1; isolation: isolate; }
+.casa { display: grid; justify-items: center; width: .74em; } /* largura fixa: nada salta */
+.casa .metal { grid-area: 1 / 1; }
+.rotulo {
+  display: block; margin-top: .3em; font-size: clamp(.75rem, 1.35cqw, 1.05rem); font-weight: 500;
+  text-transform: uppercase; letter-spacing: .3em; margin-right: -.3em; color: var(--espuma);
+}
+.desejo { text-wrap: balance; font-size: 1.15rem; font-size: clamp(1.05rem, min(1.9cqw, 3.2vh), 1.6rem); }
+.fuso { margin-top: 6px; font-size: .9375rem; color: #C4E3E4; }
+
+/* ------------------------------------------------- 2. Últimos 10 segundos */
+.vista-final {
+  --r: 70vw; --r: min(94cqw, 56vh, 700px);
+  position: relative; height: var(--r); max-width: var(--r); display: grid; place-items: center;
+}
+.roda { position: absolute; inset: 0; }
+.roda i {
+  position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%;
+  transform: rotate(calc(var(--i) * 36deg)) translateY(calc(var(--r) * -.47));
+  background: #1F6670; transition: background .15s, box-shadow .3s;
+}
+.roda i.acesa { background: #F2FFFF; box-shadow: 0 0 10px 3px var(--aqua), 0 0 38px 12px rgb(132 204 208 / .5); }
+.numero { display: grid; place-items: center; font-size: calc(var(--r) * .74); line-height: 1.1; isolation: isolate; }
+.numero .metal { grid-area: 1 / 1; will-change: transform, opacity; }
+
+/* --------------------------------------------------------- 3. Chegada */
+.feliz { font-size: 2.2rem; font-size: clamp(1.6rem, min(6cqw, 7.4vh), 4.2rem); font-weight: 700; color: #EFFFFF; text-shadow: 0 0 14px var(--noite-funda), 0 0 5px var(--noite-funda); }
+.ano {
+  font-size: 26vw; font-size: min(31cqw, 37vh); white-space: nowrap; line-height: 1.1;
+  isolation: isolate; filter: drop-shadow(0 0 .12em rgb(132 204 208 / .4));
+}
+.troca { display: inline-grid; justify-items: center; align-items: end; }
+.troca > span { grid-area: 1 / 1; }
+.seis { transform-origin: 50% 82%; visibility: hidden; }
+.sete { transform-origin: 50% 82%; }
+.mensagem { text-shadow: 0 0 10px var(--noite-funda), 0 0 4px var(--noite-funda); font-size: 1.15rem; font-size: clamp(1.05rem, min(2.1cqw, 3.4vh), 1.7rem); text-wrap: balance; }
+
+/* ------------------------------------------------------------- Partilha */
+.partilha { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; transition: opacity .5s, transform 1.3s cubic-bezier(.6, 0, .2, 1); }
+
+/* ------------------------------------------------------ Vídeo da cidade */
+.video {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -3;
+  object-fit: cover; opacity: 0; transition: opacity 1.2s; pointer-events: none;
+}
+.com-video .video { opacity: 1; }
+.fecho { transition: transform 1.3s cubic-bezier(.6, 0, .2, 1); }
+.mensagem { transition: opacity .6s; }
+.compacto .fecho { transform: translate(var(--cx, 0), var(--cy, 0)) scale(var(--ck, .5)); }
+.compacto .mensagem { opacity: 0; }
+/* sombra só no canto do 2027, para não tapar as frases do próprio vídeo */
+.noite::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(ellipse 42% 60% at 0 100%, rgb(3 24 28 / .9), rgb(3 24 28 / .55) 55%, transparent);
+  opacity: 0; transition: opacity 1.2s;
+}
+.com-video.compacto .noite::after { opacity: 1; }
+.veu { transition: opacity 1.8s; }
+.estandarte { transition: transform 1.3s cubic-bezier(.6, 0, .2, 1); transform-origin: 50% 0; }
+@media (orientation: landscape) {
+  /* o véu passa para cima do vídeo e abre quando o 2027 encolhe: a cidade ganha cor */
+  .veu { z-index: -2; }
+  .com-video.compacto .veu { opacity: 0; }
+  /* logótipos e botões saem do centro, onde o vídeo tem texto */
+  .compacto .estandarte { transform: translateX(calc(-50vw + 50% + 3vw)) scale(.8); }
+  .compacto .partilha { transform: translate(calc(47vw - 50%), calc(clamp(90px, 16.5vh, 200px) - 26px)); }
+}
+@media (orientation: portrait) {
+  /* ao alto: o vídeo fica inteiro, numa faixa, sobre a fotografia */
+  .video {
+    top: 50%; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%);
+    transition: opacity 1.2s, filter 1.8s; filter: brightness(.45) saturate(.6);
+  }
+  .compacto .video { filter: none; }
+  .noite::after { display: none; }
+}
+
+/* Modo de emissão (?emissao), para o OBS: só a imagem, sem botões nem rodapé */
+.emissao .partilha, .emissao .rodape, .emissao .direto { display: none !important; }
+.emissao { cursor: none; overflow: hidden; }
+
+.modo-final .partilha, .a-revelar .partilha { opacity: 0; pointer-events: none; }
+.botao {
+  display: inline-block; min-width: 124px; min-height: 46px; padding: 10px 20px; border-radius: 4px;
+  border: 1px solid #6FA9AE; background: rgb(3 24 28 / .78); color: var(--neve);
+  font: 600 1rem/1.5 var(--texto); text-align: center; text-decoration: none; cursor: pointer;
+}
+.botao:hover { border-color: var(--aqua); }
+.principal { background: var(--aqua); border-color: var(--aqua); color: var(--noite-funda); }
+.principal:hover { background: #A5DEE1; }
+
+@media (orientation: portrait) { #botao-video { flex-basis: 100%; max-width: 330px; margin: 0 40px; } }
+
+/* ------------------------------------------------- Transmissão em direto */
+.direto { width: 100%; }
+.ecra {
+  aspect-ratio: 16 / 9; width: 100%; background: var(--noite-funda);
+  border: 1px solid #6FA9AE; box-shadow: 0 18px 60px rgb(0 0 0 / .5);
+}
+.ecra iframe { display: block; width: 100%; height: 100%; border: 0; }
+.ecra button {
+  width: 100%; height: 100%; padding: 16px; border: 0; cursor: pointer; color: var(--neve);
+  background: radial-gradient(circle at 50% 120%, var(--lagoa), var(--noite-funda) 75%);
+  font: 500 .9375rem/1.5 var(--texto);
+}
+.ecra button strong { display: block; font: 600 clamp(1.15rem, 2vw, 1.6rem)/1.4 var(--titulos); margin-bottom: 6px; }
+.ecra button:hover strong { color: var(--aqua); }
+.com-direto .cena { flex-direction: column; gap: 24px; padding: 20px 0; }
+.com-direto .vista-final { --r: min(80cqw, 46vh, 460px); }
+
+/* --------------------------------------------------------------- Rodapé */
+.rodape {
+  background: var(--lagoa); padding: 48px 24px 28px;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 72px;
+}
+.rodape img { width: 300px; max-width: 80%; height: auto; }
+.contactos { font-style: normal; line-height: 1.7; max-width: 26rem; }
+.contactos strong { font: 700 1.25rem/1.5 var(--titulos); }
+.contactos small { font-size: .875rem; color: var(--espuma); }
+.rodape a, .rodape button { color: var(--neve); text-decoration: underline; text-underline-offset: 4px; }
+.rodape nav, .rodape .notas { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin: 0; text-align: center; }
+.rodape nav a, .rodape .notas a, .rodape button { padding: 8px 2px; }
+.rodape button { background: none; border: 0; cursor: pointer; font: 500 1rem/1.5 var(--texto); }
+
+/* ------------------------------------------------------------ Tamanhos */
+@media (orientation: portrait) {
+  /* telemóvel e tablet ao alto: grelha 2 × 2, para os números continuarem grandes */
+  .contador { --n: 30vw; --n: min(29cqw, 15.5vh); display: grid; grid-template-columns: auto auto; gap: 14px 0; }
+  .unidade:nth-child(3)::before { display: none; }
+  h1 { font-size: clamp(1.05rem, 5.8cqw, 2.4rem); }
+  .rotulo { font-size: clamp(.8125rem, 2.6cqw, 1.7rem); }
+  .desejo, .mensagem { font-size: clamp(1.05rem, 3.6cqw, 2.4rem); }
+  .partilha { gap: 8px; }
+  .botao { min-width: 0; padding-inline: clamp(8px, 3.2vw, 20px); font-size: clamp(.8125rem, 3.9vw, 1rem); }
+  .estandarte { padding: 10px 26px 16px; gap: 14px; }
+  .estandarte img { height: clamp(52px, 8.4vh, 92px); }
+  .com-direto .contador { --n: 13.4cqw; display: flex; }
+  .com-direto .unidade:nth-child(3)::before { display: block; }
+  .com-direto .rotulo { font-size: .75rem; letter-spacing: .06em; margin-right: 0; }
+}
+@media (min-width: 1000px) {
+  .com-direto .cena { flex-direction: row; gap: 48px; }
+  .com-direto .palco, .com-direto .direto { width: auto; flex: 1 1 50%; }
+}
+@media (max-height: 480px) {
+  /* telemóvel deitado */
+  .estandarte { padding: 6px 22px 10px; }
+  .estandarte img { height: 44px; }
+  .noite { padding-bottom: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

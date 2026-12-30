@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Valpaços | Contagem Decrescente 2027</title>
+  <meta name="description" content="Acompanhe connosco a chegada de 2027. O Município de Valpaços deseja-lhe um Feliz Ano Novo!">
+  <meta name="theme-color" content="#03181C">
+
+  <!-- ===== PARTILHA (Facebook, WhatsApp) =====
+       INFORMÁTICA: trocar https://EDITAR-ENDERECO pelo endereço final da página (aparece 2 vezes). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="Município de Valpaços">
+  <meta property="og:title" content="Valpaços | Contagem Decrescente 2027">
+  <meta property="og:description" content="Acompanhe connosco a chegada de 2027. O Município de Valpaços deseja-lhe um Feliz Ano Novo!">
+  <meta property="og:image" content="https://EDITAR-ENDERECO/assets/partilha.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Contagem decrescente para 2027, Município de Valpaços">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://EDITAR-ENDERECO/assets/partilha.jpg">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icone-180.png">
+  <link rel="preload" href="assets/fontes/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<!-- O script muda a classe do <body>:
+     modo-contagem → modo-final (últimos 10 s) → modo-chegada (2027).
+     "com-video" e "compacto" entram quando o vídeo da cidade está a passar.
+     "com-direto" é acrescentada quando há transmissão. -->
+<body class="modo-contagem">
+
+  <main class="noite" id="noite">
+    <!-- Fotografia de drone de Valpaços. O véu escuro é só CSS (.veu): a fotografia não foi retocada -->
+    <picture class="foto">
+      <source media="(orientation: portrait)" srcset="assets/cidade-vertical.webp">
+      <source media="(min-width: 1441px)" srcset="assets/cidade-2560.webp">
+      <img src="assets/cidade-1440.webp" width="1440" height="1018" alt="Vista aérea da cidade de Valpaços" fetchpriority="high">
+    </picture>
+    <div class="veu"></div>
+    <!-- Partículas e fogo de artifício -->
+    <canvas id="ceu" aria-hidden="true"></canvas>
+    <!-- Vídeo da cidade: começa às 00:00. Os ficheiros estão em assets/ e são escolhidos em script.js -->
+    <video class="video" id="video" muted playsinline disablepictureinpicture aria-label="Vídeo da cidade de Valpaços"></video>
+
+    <header class="estandarte">
+      <img src="assets/brasao-valpacos.webp" width="288" height="300" alt="Município de Valpaços">
+      <img src="assets/valpacos-essencia-natural.webp" width="236" height="300" alt="Valpaços, A Essência Natural">
+    </header>
+
+    <div class="cena">
+      <section class="palco" id="palco" aria-label="Contagem decrescente para 2027">
+
+        <!-- 1. Contagem decrescente -->
+        <div class="vista vista-contagem">
+          <h1>Estamos prestes a entrar em 2027</h1>
+          <div class="contador" id="contador" aria-hidden="true">
+            <div class="unidade" data-unidade="dias"><div class="algarismos"></div><span class="rotulo">Dias</span></div>
+            <div class="unidade" data-unidade="horas"><div class="algarismos"></div><span class="rotulo">Horas</span></div>
+            <div class="unidade" data-unidade="minutos"><div class="algarismos"></div><span class="rotulo">Minutos</span></div>
+            <div class="unidade" data-unidade="segundos"><div class="algarismos"></div><span class="rotulo">Segundos</span></div>
+          </div>
+          <p class="so-leitor" id="leitura" role="timer" aria-live="off"></p>
+          <p class="desejo">Valpaços deseja-lhe um Feliz Ano Novo!</p>
+          <p class="fuso" id="fuso" hidden></p>
+          <noscript><p class="fuso">Para ver a contagem decrescente, ative o JavaScript no seu navegador.</p></noscript>
+        </div>
+
+        <!-- 2. Últimos 10 segundos -->
+        <div class="vista vista-final" aria-hidden="true">
+          <div class="roda" id="roda"></div>
+          <div class="numero" id="numero"></div>
+        </div>
+
+        <!-- 3. Chegada de 2027 -->
+        <div class="vista vista-chegada">
+          <div class="fecho" id="fecho">
+          <p class="feliz">Feliz Ano Novo</p>
+          <p class="ano" id="ano" aria-label="2027">
+            <span class="metal metal27" data-t="2" aria-hidden="true">2</span><span class="metal metal27" data-t="0" aria-hidden="true">0</span><span class="metal metal27" data-t="2" aria-hidden="true">2</span><span class="troca" aria-hidden="true"><span class="metal metal26 seis" id="seis" data-t="6">6</span><span class="metal metal27 sete" id="sete" data-t="7">7</span></span>
+          </p>
+          </div>
+          <p class="mensagem">O Município de Valpaços deseja a todos um excelente 2027.</p>
+        </div>
+      </section>
+
+      <!-- Transmissão em direto: só aparece se houver endereço em assets/transmissao.json -->
+      <section class="direto" id="direto" aria-label="Transmissão em direto" hidden>
+        <div class="ecra" id="ecra">
+          <button type="button" id="ver-direto">
+            <strong>Ver a transmissão em direto</strong>
+            <span>Ao abrir, o vídeo é carregado a partir do YouTube.</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="partilha" id="partilha">
+      <button type="button" class="botao" id="botao-video" hidden>Ver o vídeo da cidade</button>
+      <button type="button" class="botao principal" id="partilhar">Partilhar</button>
+    </div>
+
+    <p class="so-leitor" id="anuncio" aria-live="polite"></p>
+  </main>
+
+  <footer class="rodape">
+    <img src="assets/pacos-do-concelho.webp" width="600" height="220" loading="lazy" alt="Edifício da Câmara Municipal de Valpaços">
+    <address class="contactos">
+      <strong>Município de Valpaços</strong><br>
+      Praça do Município, 5430-482 Valpaços<br>
+      <a href="tel:+351278710130">278 710 130</a> <small>(chamada para a rede fixa nacional)</small><br>
+      <a href="mailto:municipio@valpacos.pt">municipio@valpacos.pt</a>
+    </address>
+    <nav aria-label="Município de Valpaços na Internet">
+      <a href="https://valpacos.pt/" target="_top">valpacos.pt</a>
+      <a href="https://www.facebook.com/municipiodevalpacos" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/municipiodevalpacos/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/user/municipiodevalpacos" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@cmvalpacos" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+    <p class="notas">
+      <a href="https://valpacos.pt/sou-visitante/agenda-proximos-eventos/todos-os-eventos/evento/valpacos-prepara-se-para-viver-a-magia-do-natal" target="_top">Cidade Encantada, até 8 de janeiro</a>
+      <button type="button" id="pausa" aria-pressed="false">Parar animações</button>
+    </p>
+  </footer>
+</body>
+</html>
